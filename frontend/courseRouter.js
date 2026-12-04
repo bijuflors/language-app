@@ -79,7 +79,9 @@ export function wireBottomNav() {
     profile: document.querySelector("#nav-profile")
   };
 
-  if (nav.lesson) nav.lesson.setAttribute("href", `/${course}/index.html`);
+ // کد اصلاح‌شده
+if (nav.lesson) nav.lesson.setAttribute("href", `/Lessons/${course}/index.html`);
+if (nav.progress) nav.progress.setAttribute("href", `/Lessons/${course}/progress.html`);
   if (nav.progress) nav.progress.setAttribute("href", `/${course}/progress.html`);
   if (nav.review) nav.review.setAttribute("href", "/review.html");
   if (nav.profile) nav.profile.setAttribute("href", "/profile.html");

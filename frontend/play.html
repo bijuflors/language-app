@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درس</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
+</head>
+<body>
+  <a href="/home.html">خانه</a>
+  <h2 id="q">در حال بارگذاری...</h2>
+  <div id="options"></div>
+  <p id="result"></p>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const course = params.get("course");
+    const slug = params.get("lesson");
+    let lesson, i = 0;
+
+    function show() {
+      $("options").innerHTML = "";
+      $("result").textContent = "";
+      if (i >= lesson.questions.length) return finish();
+      const item = lesson.questions[i];
+      $("q").textContent = item.question;
+      item.options.forEach(opt => {
+        const b = document.createElement("button");
+        b.textContent = opt;
+        b.onclick = () => {
+          if (opt === item.answer) { i++; show(); }
+          else $("result").textContent = "دوباره امتحان کن";
+        };
+        $("options").appendChild(b);
+      });
+    }
+
+    async function finish() {
+      $("q").textContent = "درس تمام شد 🎉";
+      const token = localStorage.getItem("access_token");
+      if (!token) { $("result").textContent = "برای ذخیره‌ی پیشرفت وارد حساب شو"; return; }
+      try {
+        const res = await fetch(`${API_URL}/api/progress/lesson-complete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ course_slug: course, lesson_slug: slug, words: lesson.words })
+        });
+        if (!res.ok) throw new Error();
+        $("result").textContent = "پیشرفت ذخیره شد";
+      } catch {
+        $("result").textContent = "ذخیره‌ی پیشرفت ناموفق بود";
+      }
+    }
+
+    fetch(`${API_URL}/api/lessons/${encodeURIComponent(course)}/${encodeURIComponent(slug)}`)
+      .then(async r => {
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.detail);
+        lesson = data;
+        show();
+      })
+      .catch(e => $("q").textContent = e.message || "خطا در دریافت درس");
+  </script>
+</body>
+</html>

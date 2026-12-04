@@ -1,0 +1,11 @@
+{
+  "title": "درس ۱",
+  "words": [
+    { "term": "Apple", "translation": "سیب" },
+    { "term": "Book", "translation": "کتاب" }
+  ],
+  "questions": [
+    { "question": "«سیب» به انگلیسی چیست؟", "options": ["Apple", "Book", "Door"], "answer": "Apple" },
+    { "question": "«کتاب» به انگلیسی چیست؟", "options": ["Water", "Book", "Cat"], "answer": "Book" }
+  ]
+}

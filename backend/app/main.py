@@ -14,7 +14,7 @@ from app.routes import progress as progress_routes
 from app.routes import heart as heart_routes
 from app.routes import premium as premium_routes
 from app.routes import review as review_routes
-
+from app.routes import lessons as lesson_routes
 
 # ساخت جداول دیتابیس
 Base.metadata.create_all(bind=engine)
@@ -44,6 +44,7 @@ app.include_router(progress_routes.router, prefix="/api")
 app.include_router(heart_routes.router, prefix="/api")
 app.include_router(premium_routes.router, prefix="/api")
 app.include_router(review_routes.router, prefix="/api")
+app.include_router(lesson_routes.router, prefix="/api")
 
 
 @app.get("/health")
